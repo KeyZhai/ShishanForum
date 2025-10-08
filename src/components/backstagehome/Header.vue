@@ -33,7 +33,7 @@
 export default {
   data() {
     return {
-      isCollapse: true
+      isCollapse: true,
     };
   },
   methods: {
@@ -42,7 +42,7 @@ export default {
     },
     handleClose(key, keyPath) {
       console.log(key, keyPath);
-    }
-  }
+    },
+  },
 };
 </script>

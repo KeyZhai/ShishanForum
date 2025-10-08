@@ -13,20 +13,23 @@
           style="height: 100vh;
     overflow-y: auto;"
         >
-          <div class="box" v-for="(content,index) in contents" :key="index">
+          <div class="box" v-for="(content, index) in contents" :key="index">
             <article class="media">
               <figure class="media-left">
                 <p class="image is-64x64">
-                  <img :src="require(`../../assets/${content.user.userImg}`)" class="size" />
+                  <img
+                    :src="require(`../../assets/${content.user.userImg}`)"
+                    class="size"
+                  />
                 </p>
               </figure>
               <div class="media-content">
                 <div class="content">
                   <p>
-                    <strong>发帖人用户名:{{content.user.userName}}</strong>
+                    <strong>发帖人用户名:{{ content.user.userName }}</strong>
 
                     <br />
-                    发帖标题:{{content.article.artTitle}}
+                    发帖标题:{{ content.article.artTitle }}
                   </p>
                 </div>
                 <nav class="level is-mobile">
@@ -35,37 +38,43 @@
                       <span class="icon is-small">
                         <i class="fab fa-hotjar"></i>
                       </span>
-                      {{content.article.artHotNum}}
+                      {{ content.article.artHotNum }}
                     </a>
 
                     <a class="level-item">
                       <span class="icon is-small">
                         <i class="fas fa-comment-dots"></i>
                       </span>
-                      {{content.article.artComNum}}
+                      {{ content.article.artComNum }}
                     </a>
 
                     <a class="level-item">
                       <span class="icon is-small">
                         <i class="fas fa-heart"></i>
                       </span>
-                      {{content.article.artLikeNum}}
+                      {{ content.article.artLikeNum }}
                     </a>
                   </div>
                 </nav>
               </div>
               <div class="media-right">
                 <a class="navbar-item" slot="trigger" role="button">
-                  <b-button type="is-info" outlined @click="detail(index)">查看详情</b-button>
+                  <b-button type="is-info" outlined @click="detail(index)"
+                    >查看详情</b-button
+                  >
                 </a>
               </div>
             </article>
           </div>
-          <div v-if="flag===1">没有更多了</div>
+          <div v-if="flag === 1">没有更多了</div>
 
-          <b-notification :closable="false" v-if="flag===2">
+          <b-notification :closable="false" v-if="flag === 2">
             <div style="text-align:center">正在加载</div>
-            <b-loading :is-full-page="isFullPage" :active.sync="isLoading" :can-cancel="true"></b-loading>
+            <b-loading
+              :is-full-page="isFullPage"
+              :active.sync="isLoading"
+              :can-cancel="true"
+            ></b-loading>
           </b-notification>
         </ul>
       </article>
@@ -87,7 +96,7 @@
             <div class="content">
               <section>
                 <b-tooltip
-                  v-for="(ArticleType,index) in ArticleTypes"
+                  v-for="(ArticleType, index) in ArticleTypes"
                   :key="index"
                   :label="ArticleType.typeDesc"
                   class="is-info"
@@ -95,7 +104,9 @@
                   <button
                     class="button is-info is-outlined"
                     @click="getTypeArticle(ArticleType.typeId)"
-                  >{{ArticleType.typeName}}</button>
+                  >
+                    {{ ArticleType.typeName }}
+                  </button>
                 </b-tooltip>
               </section>
               <br />
@@ -109,7 +120,6 @@
     </div>
   </div>
 </template>
-
 
 <script>
 import { getAllArticle } from "@/api";
@@ -139,7 +149,7 @@ export default {
             artTitle: "",
             artTypeId: 0,
             artUserId: 0,
-            artView: 0
+            artView: 0,
           },
           user: {
             userId: 0,
@@ -154,9 +164,9 @@ export default {
             userBlog: "",
             userImg: "404.png",
             userFans: "",
-            userConcern: ""
-          }
-        }
+            userConcern: "",
+          },
+        },
       ],
       test: [],
       ArticleTypes: [
@@ -164,21 +174,21 @@ export default {
           typeId: 0,
           typeCreateTime: "",
           typeName: "",
-          typeDesc: ""
-        }
+          typeDesc: "",
+        },
       ],
       number: 1,
-      totalPages: 3
+      totalPages: 3,
     };
   },
   mounted() {
     getAllArticle()
-      .then(res => {
+      .then((res) => {
         this.contents = res.data.content;
       })
       .catch(() => {});
     getAllArticleType()
-      .then(res => {
+      .then((res) => {
         const { data } = res;
         this.ArticleTypes = data;
       })
@@ -198,7 +208,7 @@ export default {
 
         setTimeout(() => {
           getAllArticle(this.number++)
-            .then(res => {
+            .then((res) => {
               const append = res.data.content;
               this.contents = this.contents.concat(append);
 
@@ -212,7 +222,7 @@ export default {
     },
     getTypeArticle(typeId) {
       getArticleByTypeId(typeId)
-        .then(res => {
+        .then((res) => {
           const { data } = res;
           this.contents = data;
         })
@@ -220,7 +230,7 @@ export default {
     },
     getAll() {
       getAllArticle()
-        .then(res => {
+        .then((res) => {
           this.contents = res.data.content;
         })
         .catch(() => {});
@@ -230,14 +240,14 @@ export default {
       this.$router.push({
         path: "/details",
         query: {
-          detaildata: JSON.stringify(detaildata)
-        }
+          detaildata: JSON.stringify(detaildata),
+        },
       });
-    }
+    },
   },
   created() {
     // this.loadMore();
-  }
+  },
 };
 </script>
 

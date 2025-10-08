@@ -5,7 +5,11 @@
       src="../assets/5.jpg"
       @click="scrollToY(0, 1500, 'easeInOutQuint')"
   />-->
-  <div class="back_to_top" v-show="showTop" @click="scrollToY(0, 1500, 'easeInOutQuint')">
+  <div
+    class="back_to_top"
+    v-show="showTop"
+    @click="scrollToY(0, 1500, 'easeInOutQuint')"
+  >
     <i class="far fa-arrow-alt-circle-up"></i>
   </div>
 </template>
@@ -26,7 +30,7 @@ export default {
   name: "BackToTop",
   data() {
     return {
-      scrollTop: 0
+      scrollTop: 0,
     };
   },
   methods: {
@@ -59,7 +63,7 @@ export default {
             return 0.5 * Math.pow(pos, 5);
           }
           return 0.5 * (Math.pow(pos - 2, 5) + 2);
-        }
+        },
       };
 
       // add animation loop
@@ -85,16 +89,16 @@ export default {
         window.pageYOffset ||
         document.documentElement.scrollTop ||
         document.body.scrollTop;
-    }
+    },
   },
   computed: {
     showTop: function() {
       return this.scrollTop > 50;
-    }
+    },
   },
   mounted() {
     window.addEventListener("scroll", this.getScrollTop);
-  }
+  },
 };
 </script>
 
@@ -109,4 +113,3 @@ export default {
   overflow: hidden;
 }
 </style>
-

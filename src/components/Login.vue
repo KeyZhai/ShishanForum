@@ -25,7 +25,7 @@
           <div class="sep20"></div>
           <div class="box">
             <div class="header">
-              <a href="/">重工论坛</a>
+              <a href="/">狮山论坛</a>
               <span class="chevron">&nbsp;›&nbsp;</span> 登录 &nbsp;
               <li class="fa fa-lock"></li>
             </div>
@@ -70,7 +70,12 @@
                       <td width="120" align="right"></td>
                       <td width="auto" align="left">
                         <input type="hidden" value="62970" name="once" />
-                        <input type="button" class="super normal button" value="登录" @click="login" />
+                        <input
+                          type="button"
+                          class="super normal button"
+                          value="登录"
+                          @click="login"
+                        />
                       </td>
                     </tr>
                     <tr>
@@ -95,7 +100,10 @@
         <div class="inner">
           <div class="sep10"></div>
           <div class="fr">
-            <a href="https://www.digitalocean.com/?refcode=1b51f1a7651d" target="_blank">
+            <a
+              href="https://www.digitalocean.com/?refcode=1b51f1a7651d"
+              target="_blank"
+            >
               <div id="DigitalOcean"></div>
             </a>
           </div>
@@ -110,19 +118,22 @@
             <span class="snow">·</span> &nbsp;
             <a href="/advertise" class="dark" target="_self">广告投放</a> &nbsp;
             <span class="snow">·</span> &nbsp;
-            <a href="/advertise/2017.html" class="dark" target="_self">感谢</a> &nbsp;
-            <span class="snow">·</span> &nbsp;
+            <a href="/advertise/2017.html" class="dark" target="_self">感谢</a>
+            &nbsp; <span class="snow">·</span> &nbsp;
             <a href="/tools" class="dark" target="_self">实用小工具</a>
             &nbsp;
           </strong>
           &nbsp;
           <span class="snow">·</span>
           &nbsp;
-          <div class="sep20"></div>创意工作者们的社区
-          <div class="sep5"></div>World is powered by solitude
+          <div class="sep20"></div>
+          创意工作者们的社区
+          <div class="sep5"></div>
+          World is powered by solitude
           <div class="sep20"></div>
           <span class="small fade">
-            VERSION: 3.9.8.3 · 4ms · UTC 01:44 · PVG 09:44 · LAX 17:44 · JFK 20:44
+            VERSION: 3.9.8.3 · 4ms · UTC 01:44 · PVG 09:44 · LAX 17:44 · JFK
+            20:44
             <br />♥ Do have faith in what you're doing.
           </span>
           <div class="sep10"></div>
@@ -132,22 +143,19 @@
   </div>
 </template>
 
-
-
-
 <script>
 import { userLogin } from "@/api";
 export default {
   data() {
     return {
       password: "",
-      email: ""
+      email: "",
     };
   },
   methods: {
     login() {
       userLogin(this.email, this.password)
-        .then(res => {
+        .then((res) => {
           const { data } = res;
           this.user = data;
           console.log(data);
@@ -157,7 +165,7 @@ export default {
               message: "",
               success: () => {
                 console.log("欢迎您");
-              }
+              },
             });
           } else {
             alert("该用户不存在");
@@ -165,11 +173,10 @@ export default {
           this.$router.go(-1);
         })
         .catch(() => {});
-    }
-  }
+    },
+  },
 };
 </script>
-
 
 <style scoped>
 .table {

@@ -10,8 +10,14 @@
               <div class="hero-body has-text-centered">
                 <div class="card">
                   <header class="card-header">
-                    <p class="card-header-title">板块名:{{ content.typeName }}</p>
-                    <a href="#" class="card-header-icon" aria-label="more options">
+                    <p class="card-header-title">
+                      板块名:{{ content.typeName }}
+                    </p>
+                    <a
+                      href="#"
+                      class="card-header-icon"
+                      aria-label="more options"
+                    >
                       <span class="icon">
                         <i class="fas fa-angle-down" aria-hidden="true"></i>
                       </span>
@@ -37,7 +43,9 @@
     <div class="tile is-parent is-8">
       <article class="tile is-child box">
         <p align="right">
-          <b-button type="button is-info" outlined @click="allart">全部帖子</b-button>
+          <b-button type="button is-info" outlined @click="allart"
+            >全部帖子</b-button
+          >
         </p>
         <p class="subtitle">热门帖子</p>
 
@@ -45,7 +53,10 @@
           <article class="media">
             <figure class="media-left">
               <p class="image is-64x64">
-                <img :src="require(`@/assets/${item.user.userImg}`)" class="size" />
+                <img
+                  :src="require(`@/assets/${item.user.userImg}`)"
+                  class="size"
+                />
                 <!-- <img src="../../assets/user1.jpg" alt /> -->
               </p>
             </figure>
@@ -84,7 +95,9 @@
             </div>
             <div class="media-right">
               <a class="navbar-item" slot="trigger" role="button">
-                <b-button type="is-info" outlined @click="details(i)">查看详情</b-button>
+                <b-button type="is-info" outlined @click="details(i)"
+                  >查看详情</b-button
+                >
               </a>
             </div>
           </article>
@@ -139,13 +152,13 @@ export default {
         typeName: "",
         typeCreateTime: "",
         typeDesc: "",
-        articleNum: 0
-      }
+        articleNum: 0,
+      },
     };
   },
   mounted() {
     getHotArticleType()
-      .then(res => {
+      .then((res) => {
         const { data } = res;
         this.contents = data.content;
       })
@@ -170,14 +183,14 @@ export default {
       this.$router.push({
         path: "/details",
         query: {
-          detaildata: JSON.stringify(detaildata)
-        }
+          detaildata: JSON.stringify(detaildata),
+        },
       });
-    }
+    },
   },
   components: {
-    Pageination
-  }
+    Pageination,
+  },
 };
 </script>
 

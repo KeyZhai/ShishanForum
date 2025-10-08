@@ -25,7 +25,6 @@
   </el-menu>
 </template>
 
-
 <style>
 .el-menu-vertical-demo:not(.el-menu--collapse) {
   width: 200px;
@@ -37,7 +36,7 @@
 export default {
   data() {
     return {
-      isCollapse: true
+      isCollapse: true,
     };
   },
   methods: {
@@ -60,7 +59,7 @@ export default {
           this.$router.push("/typemanger");
           break;
       }
-    }
-  }
+    },
+  },
 };
 </script>

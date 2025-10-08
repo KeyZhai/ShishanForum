@@ -18,8 +18,15 @@
     </el-table-column>
     <el-table-column label="操作">
       <template slot-scope="scope">
-        <el-button size="mini" @click="handleEdit(scope.$index, scope.row)">编辑</el-button>
-        <el-button size="mini" type="danger" @click="handleDelete(scope.$index, scope.row)">删除</el-button>
+        <el-button size="mini" @click="handleEdit(scope.$index, scope.row)"
+          >编辑</el-button
+        >
+        <el-button
+          size="mini"
+          type="danger"
+          @click="handleDelete(scope.$index, scope.row)"
+          >删除</el-button
+        >
       </template>
     </el-table-column>
   </el-table>
@@ -31,36 +38,36 @@ export default {
     return {
       tableData: [
         {
-          date: "2019-12-10 17:05:56",
+          date: "2025-09-30 17:05:56",
           name: "篮球",
-          address: "篮球专区，分享篮球"
+          address: "篮球专区，分享篮球",
         },
         {
-          date: "2019-12-10 17:06:51",
+          date: "2025-09-30 17:06:51",
           name: "足球",
-          address: "可谈论足球比赛"
+          address: "可谈论足球比赛",
         },
         {
-          date: "2019-12-10 17:07:12",
+          date: "2025-09-28 17:07:12",
           name: "步行街",
-          address: "分享生活趣事"
+          address: "分享生活趣事",
         },
         {
-          date: "2019-12-10 17:07:23",
+          date: "2025-09-30 17:07:23",
           name: "跳蚤市场",
-          address: "校园二手商品交易市场"
+          address: "校园二手商品交易市场",
         },
         {
-          date: "2019-12-10 17:07:50",
+          date: "2025-09-30 17:07:50",
           name: "健身区",
-          address: "健身大佬聚集地"
+          address: "健身大佬聚集地",
         },
         {
-          date: "2019-12-10 17:09:52",
+          date: "2025-09-30 17:09:52",
           name: "学习区",
-          address: "分享学习资料"
-        }
-      ]
+          address: "分享学习资料",
+        },
+      ],
     };
   },
   methods: {
@@ -69,7 +76,7 @@ export default {
     },
     handleDelete(index, row) {
       console.log(index, row);
-    }
-  }
+    },
+  },
 };
 </script>

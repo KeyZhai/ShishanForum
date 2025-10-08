@@ -1,7 +1,9 @@
 <template>
   <div class="tile is-ancestor">
     <div class="tile is-vertical is-8">
-      <progress class="progress is-whrite is-small" value="100%" max="30">30%</progress>
+      <progress class="progress is-whrite is-small" value="100%" max="30"
+        >30%</progress
+      >
       <div class="tile">
         <div class="tile is-parent is-vertical">
           <article class="tile is-child box">
@@ -11,7 +13,10 @@
                 <article class="media">
                   <figure class="media-left">
                     <p class="image is-64x64">
-                      <img :src="require(`@/assets/${item.user.userImg}`)" class="size" />
+                      <img
+                        :src="require(`@/assets/${item.user.userImg}`)"
+                        class="size"
+                      />
                       <!-- <img src="../../assets/user1.jpg" alt /> -->
                     </p>
                   </figure>
@@ -50,7 +55,9 @@
                   </div>
                   <div class="media-right">
                     <a class="navbar-item" slot="trigger" role="button">
-                      <b-button type="is-info" @click="detail(i)">查看详情</b-button>
+                      <b-button type="is-info" @click="detail(i)"
+                        >查看详情</b-button
+                      >
                     </a>
                   </div>
                 </article>
@@ -85,7 +92,6 @@
             <a href="https://stackoverflow.com/">StackOverflow</a>&nbsp;
             <a href="https://github.com/">GitHub</a>&nbsp;
             <a href="https://www.youtube.com/">YouTube</a>&nbsp;
-            <a href="https://tuna.moe/">清华大学TUNA协会</a>
           </div>
         </article>
       </div>
@@ -95,33 +101,36 @@
         <div class="content">
           <p class="title">用户人气榜</p>
 
-          <div class="card" v-for="(user,k) in users" :key="k">
+          <div class="card" v-for="(user, k) in users" :key="k">
             <div class="card-content">
               <div class="media">
                 <div class="media-left">
                   <figure class="image is-48x48">
-                    <img :src="require(`@/assets/${user.userImg}`)" class="size" />
+                    <img
+                      :src="require(`@/assets/${user.userImg}`)"
+                      class="size"
+                    />
                     <!-- <img src="../../assets/user1.jpg" alt /> -->
                   </figure>
                 </div>
                 <div class="media-content">
-                  <p class="title is-4" v-if="user.userSex==='女'">
-                    大名：{{user.userName}}
+                  <p class="title is-4" v-if="user.userSex === '女'">
+                    大名：{{ user.userName }}
                     <i class="fas fa-female"></i>
                   </p>
 
                   <p class="title is-4" v-else>
-                    大名：{{user.userName}}
+                    大名：{{ user.userName }}
                     <i class="fas fa-male"></i>
                   </p>
                 </div>
               </div>
 
               <div class="content">
-                <p>格言：{{user.userShow}}</p>
+                <p>格言：{{ user.userShow }}</p>
                 <i class="far fa-hand-point-right">个人主页</i>
                 <br />粉丝数：
-                <i class="fab fa-gratipay">{{user.userFans}}</i>
+                <i class="fab fa-gratipay">{{ user.userFans }}</i>
                 <br />
               </div>
             </div>
@@ -153,8 +162,8 @@ export default {
           userBlog: "",
           userImg: "",
           userFans: 0,
-          userConcern: 0
-        }
+          userConcern: 0,
+        },
       ],
       info: [
         {
@@ -169,7 +178,7 @@ export default {
             artView: "",
             artComNum: 0,
             artHotNum: 0,
-            artLikeNum: 0
+            artLikeNum: 0,
           },
           user: {
             userId: 0,
@@ -184,10 +193,10 @@ export default {
             userBlog: "",
             userImg: "",
             userFans: 0,
-            userConcern: 0
-          }
-        }
-      ]
+            userConcern: 0,
+          },
+        },
+      ],
     };
   },
   methods: {
@@ -199,25 +208,24 @@ export default {
       this.$router.push({
         path: "/details",
         query: {
-          detaildata: JSON.stringify(detaildata)
-        }
+          detaildata: JSON.stringify(detaildata),
+        },
       });
-    }
+    },
   },
   mounted() {
-    getnew().then(res => {
+    getnew().then((res) => {
       this.info = res.data.content;
     });
-    gethotuser().then(res => {
+    gethotuser().then((res) => {
       const { data } = res;
 
       this.users = data.content;
     });
   },
-  components: {}
+  components: {},
 };
 </script>
-
 
 <style scoped>
 .hero.is-medium .hero-body {

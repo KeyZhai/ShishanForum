@@ -2,7 +2,11 @@
   <nav class="navbar is-light" role="navigation" aria-label="main navigation">
     <div class="navbar-brand">
       <a class="navbar-item" href="https://bulma.io">
-        <img src="https://bulma.io/images/bulma-logo.png" width="112" height="28" />
+        <img
+          src="https://bulma.io/images/bulma-logo.png"
+          width="112"
+          height="28"
+        />
       </a>
 
       <a
@@ -58,16 +62,30 @@
             <b-button type="is-info" outlined @click="register">注册</b-button>
             <div class="navbar-menu">
               <div class="navbar-end">
-                <b-dropdown position="is-bottom-left" aria-role="menu" trap-focus>
+                <b-dropdown
+                  position="is-bottom-left"
+                  aria-role="menu"
+                  trap-focus
+                >
                   <a class="navbar-item" slot="trigger" role="button">
                     <b-button type="is-info" outlined>登录</b-button>
                   </a>
 
-                  <b-dropdown-item aria-role="menu-item" :focusable="false" custom paddingless>
+                  <b-dropdown-item
+                    aria-role="menu-item"
+                    :focusable="false"
+                    custom
+                    paddingless
+                  >
                     <div class="modal-card" style="width:300px;">
                       <section class="modal-card-body">
                         <b-field label="Email">
-                          <b-input type="email" v-model="email" placeholder="Your email" required></b-input>
+                          <b-input
+                            type="email"
+                            v-model="email"
+                            placeholder="Your email"
+                            required
+                          ></b-input>
                         </b-field>
 
                         <b-field label="密码">
@@ -83,7 +101,9 @@
                         <b-checkbox>记住我</b-checkbox>
                       </section>
                       <footer class="modal-card-foot">
-                        <button class="button is-primary" @click="login">登录</button>
+                        <button class="button is-primary" @click="login">
+                          登录
+                        </button>
                       </footer>
                     </div>
                   </b-dropdown-item>
@@ -95,7 +115,7 @@
       </div>
       <div v-else-if="$store.state.isLogin">
         <div>
-          <i class="far fa-address-card">{{$store.state.user.userName}}</i>
+          <i class="far fa-address-card">{{ $store.state.user.userName }}</i>
         </div>
         <div @click="logout">
           <i class="fas fa-sign-out-alt">登出</i>
@@ -112,7 +132,7 @@ export default {
   data() {
     return {
       email: "",
-      password: ""
+      password: "",
     };
   },
   methods: {
@@ -124,7 +144,7 @@ export default {
     },
     login() {
       userLogin(this.email, this.password)
-        .then(res => {
+        .then((res) => {
           const { data } = res;
           this.user = data;
           console.log(data);
@@ -134,7 +154,7 @@ export default {
               message: "牛逼",
               success: () => {
                 console.log("欢迎您");
-              }
+              },
             });
           } else {
             alert("该用户不存在");
@@ -144,7 +164,7 @@ export default {
     },
     register() {
       this.$router.push("/registerhome");
-    }
-  }
+    },
+  },
 };
 </script>

@@ -11,9 +11,16 @@
     </b-field>
 
     <b-field label="Password">
-      <b-input v-model="password" type="password" placeholder="password" password-reveal></b-input>
+      <b-input
+        v-model="password"
+        type="password"
+        placeholder="password"
+        password-reveal
+      ></b-input>
     </b-field>
-    <b-button :loading="loading" class="shit" type="is-info" @click="clickMe">Click Me</b-button>
+    <b-button :loading="loading" class="shit" type="is-info" @click="clickMe"
+      >Click Me</b-button
+    >
   </div>
 </template>
 
@@ -25,14 +32,14 @@ export default {
     return {
       username: "",
       password: "",
-      loading: false
+      loading: false,
     };
   },
   methods: {
     clickMe() {
       this.loading = true;
       adminLogin(this.username, this.password)
-        .then(res => {
+        .then((res) => {
           const { data } = res;
           console.log(res);
           if (data) {
@@ -43,8 +50,8 @@ export default {
         })
         .catch(() => {})
         .finally(() => (this.loading = false));
-    }
-  }
+    },
+  },
 };
 </script>
 

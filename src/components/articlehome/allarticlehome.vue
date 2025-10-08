@@ -2,7 +2,6 @@
   <div>
     <Top />
     <All />
-    <!-- <Test /> -->
   </div>
 </template>
 
@@ -18,12 +17,10 @@ export default {
 
   components: {
     Top,
-    All
+    All,
     // Test
-  }
+  },
 };
 </script>
 
-
-<style scoped>
-</style>
+<style scoped></style>

@@ -36,7 +36,7 @@ export default {
       isSimple: false,
       isRounded: false,
       prevIcon: "chevron-left",
-      nextIcon: "chevron-right"
+      nextIcon: "chevron-right",
     };
   },
   mounted() {
@@ -45,7 +45,7 @@ export default {
   methods: {
     change(number) {
       this.$store.dispatch("changepage", number);
-    }
-  }
+    },
+  },
 };
 </script>

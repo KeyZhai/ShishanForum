@@ -33,18 +33,24 @@
               <ul style="margin-top: 0px;">
                 <li>
                   <span class="f13">主题标题</span>
-                  <div class="sep10"></div>请在标题中描述内容要点。
+                  <div class="sep10"></div>
+                  请在标题中描述内容要点。
                   <div class="sep10"></div>
                 </li>
                 <li>
-                  <div class="fr" style="margin-top: -5px; margin-right: 5px;"></div>
+                  <div
+                    class="fr"
+                    style="margin-top: -5px; margin-right: 5px;"
+                  ></div>
                   <span class="f13">正文</span>
-                  <div class="sep10"></div>可以在正文中为你要发布的主题添加更多细节。
+                  <div class="sep10"></div>
+                  可以在正文中为你要发布的主题添加更多细节。
                   <div class="sep10"></div>
                 </li>
                 <li>
                   <span class="f13">选择板块</span>
-                  <div class="sep10"></div>在最后，请为你的主题选择一个板块。恰当的归类会让你发布的信息更加有用。
+                  <div class="sep10"></div>
+                  在最后，请为你的主题选择一个板块。恰当的归类会让你发布的信息更加有用。
                   <div class="sep10"></div>
                 </li>
               </ul>
@@ -57,12 +63,14 @@
               <ul style="margin-top: 0px;">
                 <li>
                   <span class="f13">尊重原创</span>
-                  <div class="sep10"></div>请不要在该论坛发布任何盗版下载链接，包括软件、音乐、电影等等。
+                  <div class="sep10"></div>
+                  请不要在该论坛发布任何盗版下载链接，包括软件、音乐、电影等等。
                   <div class="sep10"></div>
                 </li>
                 <li>
                   <span class="f13">友好互助</span>
-                  <div class="sep10"></div>保持对陌生人的友善。用知识去帮助别人。
+                  <div class="sep10"></div>
+                  保持对陌生人的友善。用知识去帮助别人。
                 </li>
               </ul>
             </div>
@@ -72,12 +80,13 @@
           <div class="sep20"></div>
           <div class="box" id="box">
             <div class="cell">
-              <a href="/">{{$store.state.user.userName}}</a>
+              <a href="/">{{ $store.state.user.userName }}</a>
               <span class="chevron">&nbsp;›&nbsp;</span> 发表新帖
             </div>
             <form method="post" action="/new" id="compose">
               <div class="cell">
-                <div class="fr fade" id="title_remaining">120</div>帖子标题
+                <div class="fr fade" id="title_remaining">120</div>
+                帖子标题
               </div>
               <div class="cell" style="padding: 0px;">
                 <textarea
@@ -92,11 +101,17 @@
                 ></textarea>
               </div>
               <div class="cell">
-                <div class="fr fade" id="content_remaining">20000</div>正文
+                <div class="fr fade" id="content_remaining">20000</div>
+                正文
               </div>
 
               <form action>
-                <textarea name="post" cols="100" rows="10" v-model="text"></textarea>
+                <textarea
+                  name="post"
+                  cols="100"
+                  rows="10"
+                  v-model="text"
+                ></textarea>
               </form>
 
               <div class="cell">
@@ -139,9 +154,14 @@
                         role="textbox"
                         aria-readonly="true"
                       >
-                        <span class="select2-selection__placeholder">请选择一个板块</span>
+                        <span class="select2-selection__placeholder"
+                          >请选择一个板块</span
+                        >
                       </span>
-                      <span class="select2-selection__arrow" role="presentation">
+                      <span
+                        class="select2-selection__arrow"
+                        role="presentation"
+                      >
                         <b role="presentation"></b>
                       </span>
                     </span>
@@ -157,11 +177,13 @@
               <div class="fr">
                 <span id="error_message"></span> &nbsp;
                 <button type="button" class="super normal button" @click="post">
-                  <li class="fa fa-paper-plane"></li>&nbsp;发布
+                  <li class="fa fa-paper-plane"></li>
+                  &nbsp;发布
                 </button>
               </div>
               <button class="super normal button" onclick="previewTopic();">
-                <li class="fa fa-eye"></li>&nbsp;
+                <li class="fa fa-eye"></li>
+                &nbsp;
               </button>
             </div>
           </div>
@@ -175,7 +197,10 @@
         <div class="inner">
           <div class="sep10"></div>
           <div class="fr">
-            <a href="https://www.digitalocean.com/?refcode=1b51f1a7651d" target="_blank">
+            <a
+              href="https://www.digitalocean.com/?refcode=1b51f1a7651d"
+              target="_blank"
+            >
               <div id="DigitalOcean"></div>
             </a>
           </div>
@@ -193,8 +218,10 @@
             &nbsp;
           </strong>
           &nbsp;
-          <div class="sep20"></div>创意工作者们的社区
-          <div class="sep5"></div>World is powered by solitude
+          <div class="sep20"></div>
+          创意工作者们的社区
+          <div class="sep5"></div>
+          World is powered by solitude
           <div class="sep20"></div>
           <span class="small fade">
             <br />♥ Do have faith in what you're doing.
@@ -206,8 +233,6 @@
   </div>
 </template>
 
-
-
 <script>
 import { newpost } from "@/api";
 export default {
@@ -216,21 +241,21 @@ export default {
       select: "",
       title: "",
       text: "",
-      userId: ""
+      userId: "",
     };
   },
   methods: {
     post() {
       this.userId = this.$store.state.user.userId;
       newpost(this.userId, this.title, this.text, this.select)
-        .then(res => {
+        .then((res) => {
           if (res.data === 200) {
             this.$router.push("/");
           }
         })
         .catch();
-    }
-  }
+    },
+  },
 };
 </script>
 

@@ -27,7 +27,9 @@
                     <td width="48" valign="top">
                       <a href="#">
                         <img
-                          :src="require(`@/assets/${$store.state.user.userImg}`)"
+                          :src="
+                            require(`@/assets/${$store.state.user.userImg}`)
+                          "
                           class="avatar"
                           border="0"
                           align="default"
@@ -38,7 +40,7 @@
                     <td width="10" valign="top"></td>
                     <td width="auto" align="left">
                       <span class="bigger">
-                        <a href="#">{{$store.state.user.userName}}</a>
+                        <a href="#">{{ $store.state.user.userName }}</a>
                       </span>
                     </td>
                   </tr>
@@ -50,7 +52,9 @@
                   <tr>
                     <td width="33%" align="center">
                       <a href="#" class="dark" style="display: block;">
-                        <span class="bigger">{{$store.state.user.userFans}}</span>
+                        <span class="bigger">{{
+                          $store.state.user.userFans
+                        }}</span>
                         <div class="sep3"></div>
                         <span class="fade">粉丝数</span>
                       </a>
@@ -61,14 +65,20 @@
                       align="center"
                     >
                       <a href="#" class="dark" style="display: block;">
-                        <span class="bigger">{{myartnum}}</span>
+                        <span class="bigger">{{ myartnum }}</span>
                         <div class="sep3"></div>
                         <span class="fade">你的帖子</span>
                       </a>
                     </td>
                     <td width="33%" align="center">
-                      <a href="/my/following" class="dark" style="display: block;">
-                        <span class="bigger">{{$store.state.user.userConcern}}</span>
+                      <a
+                        href="/my/following"
+                        class="dark"
+                        style="display: block;"
+                      >
+                        <span class="bigger">{{
+                          $store.state.user.userConcern
+                        }}</span>
                         <div class="sep3"></div>
                         <span class="fade">你关注的人数</span>
                       </a>
@@ -118,7 +128,8 @@
               <div align="center">
                 <a href="/registerhome" class="super normal button">现在注册</a>
                 <div class="sep5"></div>
-                <div class="sep10"></div>已注册用户请 &nbsp;
+                <div class="sep10"></div>
+                已注册用户请 &nbsp;
                 <a href="/login">登录</a>
               </div>
             </div>
@@ -130,13 +141,16 @@
           <div class="box" style="border-bottom:0px;">
             <div class="header">
               <div class="fr">
-                <img :src="require(`../../assets/${info.user.userImg}`)" class="size" />
+                <img
+                  :src="require(`../../assets/${info.user.userImg}`)"
+                  class="size"
+                />
               </div>
               <div class="sep10"></div>
-              <h1>{{info.article.artTitle}}</h1>
-              <small class="gray">{{info.user.userName}}</small>
+              <h1>{{ info.article.artTitle }}</h1>
+              <small class="gray">{{ info.user.userName }}</small>
             </div>
-            <div class="cell">{{info.article.artContent}}</div>
+            <div class="cell">{{ info.article.artContent }}</div>
           </div>
           <div class="sep20"></div>
           <div class="box">
@@ -157,11 +171,15 @@
                       </div>
                       <div class="sep3"></div>
                       <strong>
-                        <a href="#" class="dark">{{c.user.userName}}</a>
-                      </strong>&nbsp; &nbsp;
-                      <span class="ago">{{c.comment.comTime}}</span>
+                        <a href="#" class="dark">{{
+                          c.user.userName
+                        }}</a> </strong
+                      >&nbsp; &nbsp;
+                      <span class="ago">{{ c.comment.comTime }}</span>
                       <div class="sep5"></div>
-                      <div class="reply_content">{{c.comment.comContent}}</div>
+                      <div class="reply_content">
+                        {{ c.comment.comContent }}
+                      </div>
                     </td>
                   </tr>
                 </tbody>
@@ -172,10 +190,9 @@
           <div class="box" v-show="$store.state.isLogin">
             <div class="cell">
               <div class="fr">
-                <a>
-                  <strong>↑</strong> 注意用语规范
-                </a>
-              </div>添加一条新回复
+                <a> <strong>↑</strong> 注意用语规范 </a>
+              </div>
+              添加一条新回复
             </div>
             <div class="cell">
               <form>
@@ -193,13 +210,19 @@
                   <span class="gray">请尽量让自己的回复能够对别人有帮助</span>
                 </div>
                 <input type="hidden" value="41475" name="once" />
-                <input type="button" value="回复" class="super normal button" @click="newcomment" />
+                <input
+                  type="button"
+                  value="回复"
+                  class="super normal button"
+                  @click="newcomment"
+                />
               </form>
             </div>
             <div class="inner">
               <div class="fr">
                 <a href="#">← CP3</a>
-              </div>&nbsp;
+              </div>
+              &nbsp;
             </div>
           </div>
         </div>
@@ -221,11 +244,12 @@
             <span class="snow">·</span> &nbsp;
             <a href="/advertise" class="dark" target="_self">广告投放</a> &nbsp;
             <span class="snow">·</span> &nbsp;
-            <a href="/advertise/2017.html" class="dark" target="_self">感谢</a> &nbsp;
-            <span class="snow">·</span> &nbsp;
+            <a href="/advertise/2017.html" class="dark" target="_self">感谢</a>
+            &nbsp; <span class="snow">·</span> &nbsp;
             <a href="/tools" class="dark" target="_self">实用小工具</a>
           </strong>
-          <div class="sep20"></div>创意工作者们的社区
+          <div class="sep20"></div>
+          创意工作者们的社区
         </div>
       </div>
     </div>
@@ -255,7 +279,7 @@ export default {
             artView: "",
             artComNum: 0,
             artHotNum: 0,
-            artLikeNum: 0
+            artLikeNum: 0,
           },
           user: {
             userId: 0,
@@ -270,9 +294,9 @@ export default {
             userBlog: "",
             userImg: "",
             userFans: 0,
-            userConcern: 0
-          }
-        }
+            userConcern: 0,
+          },
+        },
       ],
       comments: [
         {
@@ -281,7 +305,7 @@ export default {
             comArtId: 0,
             comContent: "",
             comTime: "",
-            comUserId: ""
+            comUserId: "",
           },
 
           user: {
@@ -297,17 +321,17 @@ export default {
             userBlog: "",
             userImg: "",
             userFans: 0,
-            userConcern: 0
-          }
-        }
-      ]
+            userConcern: 0,
+          },
+        },
+      ],
     };
   },
   created() {
     this.info = JSON.parse(this.$route.query.detaildata);
 
     getcomment(this.info.article.artId)
-      .then(res => {
+      .then((res) => {
         this.comments = res.data.content;
 
         for (let i = 0; i < this.comments.length; i++) {
@@ -319,7 +343,7 @@ export default {
       })
       .catch({});
 
-    findartbyuserid(this.$store.state.user.userId).then(res => {
+    findartbyuserid(this.$store.state.user.userId).then((res) => {
       console.log(res);
       this.myartnum = res.data.length;
     });
@@ -338,7 +362,7 @@ export default {
         this.text,
         this.$store.state.user.userId
       )
-        .then(res => {
+        .then((res) => {
           if (res.data === 200) {
             this.text = "";
             alert("评论成功");
@@ -346,8 +370,8 @@ export default {
           }
         })
         .catch({});
-    }
-  }
+    },
+  },
 
   //通过query传参，将参数拼接在地址栏中
 };

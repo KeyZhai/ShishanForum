@@ -6,10 +6,8 @@
     <SecendTiles />
 
     <Footer />
-    
   </div>
 </template>
-
 
 <script>
 import Top from "../forumHome/Top";
@@ -18,7 +16,6 @@ import Tiles from "../forumHome/Tiles";
 import Footer from "../forumHome/Footer";
 import SecendTiles from "../forumHome/SecendTiles";
 
-
 export default {
   components: {
     Top,
@@ -26,8 +23,6 @@ export default {
     Tiles,
     Footer,
     SecendTiles,
-    
-  }
+  },
 };
 </script>
-

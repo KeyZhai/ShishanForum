@@ -35,7 +35,7 @@ export default {
       labelPosition: "on-border",
       userShow: "",
       userPhone: "",
-      userSex: ""
+      userSex: "",
     };
   },
   methods: {
@@ -43,7 +43,7 @@ export default {
       this.$store.commit("secend", {
         userShow: this.userShow,
         userPhone: this.userPhone,
-        userSex: this.userSex
+        userSex: this.userSex,
       });
       if (
         this.$store.state.registeruser.userPhone != "" &&
@@ -62,13 +62,13 @@ export default {
           onAction: () => {
             this.$buefy.toast.open({
               message: "信息填写完整再点击保存",
-              queue: false
+              queue: false,
             });
-          }
+          },
         });
       }
-    }
-  }
+    },
+  },
 };
 </script>
 

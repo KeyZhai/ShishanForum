@@ -21,13 +21,15 @@
         <div id="Rightbar">
           <div class="sep20"></div>
           <div class="box">
-            <div class="cell">&nbsp;{{this.$store.state.user.userName}} 个人信息</div>
+            <div class="cell">
+              &nbsp;{{ this.$store.state.user.userName }} 个人信息
+            </div>
 
             <nav class="level is-mobile">
               <div class="level-item has-text-centered">
                 <div>
                   <p class="heading">发帖数</p>
-                  <p>{{mypostnum}}</p>
+                  <p>{{ mypostnum }}</p>
                 </div>
               </div>
               <div class="level-item has-text-centered">
@@ -66,22 +68,18 @@
                         border="0"
                         align="default"
                       />
-                      <!-- <img
-                        src="//cdn.v2ex.com/gravatar/873548b247e76e0e16ac5f8280c0004c?s=73&amp;d=retro"
-                        class="avatar"
-                        border="0"
-                        align="default"
-                      />-->
                       <div class="sep10"></div>
                       <strong class="online">ONLINE</strong>
                     </td>
                     <td width="10"></td>
                     <td width="auto" valign="top" align="left">
                       <div class="fr"></div>
-                      <h1 style="margin-bottom: 5px;">{{this.$store.state.user.userName}}</h1>
+                      <h1 style="margin-bottom: 5px;">
+                        {{ this.$store.state.user.userName }}
+                      </h1>
                       <span class="gray">
                         <div class="sep5"></div>
-                        {{$store.state.user.userShow}}
+                        {{ $store.state.user.userShow }}
                       </span>
                       <div class="sep10"></div>
                     </td>
@@ -105,9 +103,9 @@
                   <div class="media-content">
                     <div class="content">
                       <p>
-                        <strong>{{item.artTitle}}</strong>
+                        <strong>{{ item.artTitle }}</strong>
                         <br />
-                        {{item.artContent}}
+                        {{ item.artContent }}
                       </p>
                     </div>
                     <nav class="level is-mobile">
@@ -116,21 +114,21 @@
                           <span class="icon is-small">
                             <i class="fab fa-hotjar"></i>
                           </span>
-                          {{item.artHotNum}}
+                          {{ item.artHotNum }}
                         </a>
 
                         <a class="level-item">
                           <span class="icon is-small">
                             <i class="fas fa-comment-dots"></i>
                           </span>
-                          {{item.artComNum}}
+                          {{ item.artComNum }}
                         </a>
 
                         <a class="level-item">
                           <span class="icon is-small">
                             <i class="fas fa-heart"></i>
                           </span>
-                          {{item.artLikeNum}}
+                          {{ item.artLikeNum }}
                         </a>
                       </div>
                     </nav>
@@ -146,7 +144,6 @@
     </div>
   </div>
 </template>
-
 
 <script>
 import { findartbyuserid } from "@/api";
@@ -167,21 +164,20 @@ export default {
           artTitle: "",
           artTypeId: 0,
           artUserId: "",
-          artView: ""
-        }
-      ]
+          artView: "",
+        },
+      ],
     };
   },
   created() {
-    findartbyuserid(this.$store.state.user.userId).then(res => {
+    findartbyuserid(this.$store.state.user.userId).then((res) => {
       const { data } = res;
       this.mypost = data;
       this.mypostnum = data.length;
     });
-  }
+  },
 };
 </script>
-
 
 <style scoped>
 .gray {

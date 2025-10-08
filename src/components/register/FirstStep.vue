@@ -2,13 +2,22 @@
   <div class="first">
     <section>
       <b-field label="用户名">
-        <b-input v-model="userName" placeholder="username" maxlength="30"></b-input>
+        <b-input
+          v-model="userName"
+          placeholder="username"
+          maxlength="30"
+        ></b-input>
         <!-- required pattern="[A-Za-z][A-Za-z0-9_]{4,14}"
         validation-message="用户名不能为空!"-->
       </b-field>
 
       <b-field label="邮箱">
-        <b-input type="email" v-model="userEmail" placeholder="Your email" required></b-input>
+        <b-input
+          type="email"
+          v-model="userEmail"
+          placeholder="Your email"
+          required
+        ></b-input>
       </b-field>
 
       <b-field label="密码">
@@ -25,7 +34,6 @@
   </div>
 </template>
 
-
 <script>
 import { SnackbarProgrammatic as Snackbar } from "buefy";
 export default {
@@ -33,7 +41,7 @@ export default {
     return {
       userName: "",
       userEmail: "",
-      userPassword: ""
+      userPassword: "",
     };
   },
   methods: {
@@ -41,7 +49,7 @@ export default {
       this.$store.commit("first", {
         userName: this.userName,
         userEmail: this.userEmail,
-        userPassword: this.userPassword
+        userPassword: this.userPassword,
       });
       if (
         this.$store.state.registeruser.userName != "" &&
@@ -60,13 +68,13 @@ export default {
           onAction: () => {
             this.$buefy.toast.open({
               message: "信息填写完整再点击保存",
-              queue: false
+              queue: false,
             });
-          }
+          },
         });
       }
-    }
-  }
+    },
+  },
 };
 </script>
 
